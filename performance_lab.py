@@ -7,17 +7,21 @@
 # Output: 3
 
 def most_frequent(numbers):
-    # Your code here
-    pass
+    from collections import Counter
+    count = Counter(numbers)
+    return max(count, key=count.get)
+
 
 """
 Time and Space Analysis for problem 1:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
+- Best-case: 0(n) - must count all elements even if one dominates
+- Worst-case: 0(n) - Counter builds frequency map for all elements
+- Average-case: 0(n)
+- Space complexity: 0(n) - for the Counter Discontary
+- Why this approach? 
+    Using a hash map (Counter) allows efficient frequency counting
 - Could it be optimized?
+    Could use a single pass with manual dictionary, but Counter is already efficient
 """
 
 
@@ -29,17 +33,23 @@ Time and Space Analysis for problem 1:
 # Output: [4, 5, 6, 7]
 
 def remove_duplicates(nums):
-    # Your code here
-    pass
+    seen = set()
+    result = []
+    for num in nums: 
+        seen.add(num)
+        result.append(num)
+    return result
 
 """
 Time and Space Analysis for problem 2:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
+- Best-case: 0(n) - all elements are unique
+- Worst-case: 0(n) - all elements need to be checked and added
+- Average-case: 0(n)
+- Space complexity: 0(n) - extra set and result list
+- Why this approach? 
+    Set provides 0(1) memebership check; result preserves order
 - Could it be optimized?
+    Already efficient; using only a list would be slower
 """
 
 
@@ -52,17 +62,26 @@ Time and Space Analysis for problem 2:
 # Output: [(1, 4), (2, 3)]
 
 def find_pairs(nums, target):
-    # Your code here
-    pass
+    seen = set()
+    pairs = set()
+    for num in nums:
+        complement = target - num
+        if complement in seen:
+            pairs.add(tuple(sorted((num, complement))))
+        seen.add(num)
+    return list (pairs)
+    
 
 """
 Time and Space Analysis for problem 3:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
+- Best-case: 0(n) - no valid pairs or all elements unique
+- Worst-case: 0(n) - must check each element for complement
+- Average-case: 0(n)
+- Space complexity: 0(n) - storying seen elements and result pairs
+- Why this approach? 
+    Hash set lookup allows 0(1) check per element
 - Could it be optimized?
+    Sorting result not strictly necessary; already efficient
 """
 
 
@@ -75,16 +94,30 @@ Time and Space Analysis for problem 3:
 # add_n_items(6) → should print when resizing happens.
 
 def add_n_items(n):
-    # Your code here
-    pass
+    capacity = 1
+    lst = [None] * capacity
+    size = 0
+    for i in range(n):
+        if size >= capacity:
+            capacity *= 2
+            new_lst = [None] * capacity
+            for j in range(size):
+                new_lst[j] = list[j]
+            lst = new_lst
+            print(f"Resized to capacity {capacity}")
+        lst[size] = i
+        size += 1
+    
 
 """
 Time and Space Analysis for problem 4:
 - When do resizes happen?
-- What is the worst-case for a single append?
-- What is the amortized time per append overall?
-- Space complexity:
-- Why does doubling reduce the cost overall?
+    When size reaches current capacity
+- What is the worst-case for a single append? 0(n) - when resizing occurs
+- What is the amortized time per append overall? 0(1) - doubling capacity reduces frequency of resizes
+- Space complexity: 0(n) - array stores all elements, temporary array during resize
+- Why does doubling reduce the cost overall? 
+    Fewer total copies as list grows exponentially
 """
 
 
@@ -98,15 +131,22 @@ Time and Space Analysis for problem 4:
 # Because: [1, 1+2, 1+2+3, 1+2+3+4]
 
 def running_total(nums):
-    # Your code here
-    pass
+    result = []
+    total = 0
+    for num in nums:
+        total += num
+        result.append(total)
+    return result
+    
 
 """
 Time and Space Analysis for problem 5:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
+- Best-case: 0(n) - must iterate through list once
+- Worst-case: 0(n)
+- Average-case: 0(n)
+- Space complexity: 0(n) - for the result list
 - Why this approach?
+    Single pass with cumulative sum is simple and efficient
 - Could it be optimized?
+    Already optimal for time; cannot reduce space if output list required
 """
